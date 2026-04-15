@@ -11,7 +11,8 @@ import {
 const useProgram = (progId) => {
   const dispatch = useDispatch();
   const { currentProgram, langTemplates, publicTestCases, selectedLang,
-          code, isSolved, isRunning, isSubmitting, runResults, submitResults, error } =
+          code, isSolved, isRunning, isSubmitting, runResults, submitResults, error,
+          frequencyCount, frequencyLabel } =
     useSelector((state) => state.program);
 
   useEffect(() => {
@@ -67,6 +68,7 @@ const useProgram = (progId) => {
   return {
     currentProgram, langTemplates, publicTestCases, selectedLang,
     code, isSolved, isRunning, isSubmitting, runResults, submitResults, error,
+    frequencyCount, frequencyLabel,
     handleLangChange, handleRun, handleSubmit,
     setCode: (val) => dispatch(setCode(val)),
   };

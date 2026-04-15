@@ -4,6 +4,7 @@ import Spinner from "../common/Spinner.jsx";
 import Pagination from "../common/Pagination.jsx";
 import SearchBar from "../common/SearchBar.jsx";
 import AddProgramModal from "../admin/AddProgramModal.jsx";
+import FrequencyBadge from "../common/FrequencyBadge.jsx";
 
 export default function ProgramTable({
   programs,
@@ -73,6 +74,7 @@ export default function ProgramTable({
                     "#",
                     "Program Title",
                     "Difficulty",
+                    "Frequency",
                     "Languages",
                     "Action",
                   ].map((h) => (
@@ -109,6 +111,13 @@ export default function ProgramTable({
                       </td>
                       <td className="px-4 py-3.5">
                         {diffBadge(prog.difficulty)}
+                      </td>
+                      <td className="px-4 py-3.5">
+                        <FrequencyBadge
+                          label={prog.frequency_label}
+                          count={prog.frequency_count}
+                          size="sm"
+                        />
                       </td>
                       <td className="px-4 py-3.5">
                         <div className="flex flex-wrap gap-1">

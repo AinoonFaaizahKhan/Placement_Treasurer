@@ -25,6 +25,8 @@ import routes from "./routes/index.js";
 import progressRoutes from "./routes/user/progressRoutes.js";
 import weeklyGoalRoutes from "./routes/user/weeklyGoalRoutes.js";
 import adminUserRoutes from "./routes/admin/adminUserRoutes.js";
+import adminMockTestRoutes from "./routes/admin/adminMockTestRoutes.js";
+import mockTestRoutes from "./routes/user/mockTestRoutes.js";
 import path from 'path';
 
 
@@ -87,6 +89,8 @@ app.use("/api/admin/bulk-upload", adminBulkUploadRoutes);
 app.use("/api/solved", solvedRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/admin/settings", adminUserRoutes);
+app.use("/api/admin/mock-tests", adminMockTestRoutes);
+app.use("/api/mock-tests", mockTestRoutes);
 
 app.use(
   '/uploads',

@@ -28,6 +28,8 @@ export default function ProgramPage() {
     runResults,
     submitResults,
     error,
+    frequencyCount,
+    frequencyLabel,
     handleLangChange,
     handleRun,
     handleSubmit,
@@ -62,7 +64,7 @@ export default function ProgramPage() {
   return (
     <div className="max-w-screen-xl mx-auto px-4 py-8 animate-slide-up">
       <Breadcrumb items={breadcrumbItems} />
-      <ProgramHeader program={currentProgram} isSolved={isSolved} />
+      <ProgramHeader program={currentProgram} isSolved={isSolved} frequencyLabel={frequencyLabel} frequencyCount={frequencyCount} />
 
       {/* Split layout */}
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">

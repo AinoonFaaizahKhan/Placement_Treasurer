@@ -15,6 +15,8 @@ const programSlice = createSlice({
     runResults:       null,
     submitResults:    null,
     error:            null,
+    frequencyCount:   0,
+    frequencyLabel:   null,
   },
   reducers: {
     setCurrentProgram:  (state, action) => {
@@ -22,6 +24,8 @@ const programSlice = createSlice({
       state.langTemplates   = action.payload.lang_templates;
       state.publicTestCases = action.payload.public_test_cases;
       state.isSolved        = action.payload.is_solved;
+      state.frequencyCount  = action.payload.frequency_count ?? 0;
+      state.frequencyLabel  = action.payload.frequency_label ?? null;
       state.runResults      = null;
       state.submitResults   = null;
       state.error           = null;

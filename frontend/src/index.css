@@ -42,6 +42,32 @@
   .badge-easy   { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20; }
   .badge-medium { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/10  text-amber-400  border border-amber-500/20;  }
   .badge-hard   { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-500/10   text-rose-400   border border-rose-500/20;   }
+
+  /* ── Frequency badges ─────────────────────────────── */
+  .badge-freq-high {
+    @apply inline-flex items-center rounded-full font-bold
+           bg-cyan-500/10 text-cyan-300 border border-cyan-400/25
+           shadow-[0_0_8px_rgba(34,211,238,0.15)]
+           transition-all duration-200 hover:bg-cyan-500/20 hover:shadow-[0_0_12px_rgba(34,211,238,0.25)]
+           cursor-default select-none;
+  }
+  .badge-freq-medium {
+    @apply inline-flex items-center rounded-full font-bold
+           bg-violet-500/10 text-violet-300 border border-violet-400/25
+           shadow-[0_0_8px_rgba(139,92,246,0.12)]
+           transition-all duration-200 hover:bg-violet-500/20 hover:shadow-[0_0_12px_rgba(139,92,246,0.22)]
+           cursor-default select-none;
+  }
+  .badge-freq-low {
+    @apply inline-flex items-center rounded-full font-semibold
+           bg-dark-700/60 text-dark-400 border border-dark-600/40
+           transition-all duration-200 hover:bg-dark-700/80
+           cursor-default select-none;
+  }
+  .freq-badge-icon {
+    @apply text-[0.65rem] leading-none;
+  }
+
   .glass {
     @apply bg-dark-900/60 backdrop-blur-xl border border-dark-700/50;
   }

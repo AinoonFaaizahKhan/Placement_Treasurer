@@ -207,10 +207,21 @@ export const getDrivePrograms = catchAsync(async (req, res, next) => {
       p.title,
       p.difficulty,
       p.supported_languages,
-      rp.assigned_at
+      rp.assigned_at,
+      COALESCE(freq.frequency_count, 1) AS frequency_count,
+      CASE
+        WHEN COALESCE(freq.frequency_count, 1) >= 5 THEN 'High'
+        WHEN COALESCE(freq.frequency_count, 1) >= 2 THEN 'Medium'
+        ELSE 'Low'
+      END AS frequency_label
       ${solvedSelect}
     FROM recruitment_programs rp
     JOIN programs p ON rp.prog_id = p.prog_id
+    LEFT JOIN (
+      SELECT prog_id, COUNT(DISTINCT drive_id) AS frequency_count
+      FROM recruitment_programs
+      GROUP BY prog_id
+    ) freq ON freq.prog_id = p.prog_id
     ${solvedJoin}
     WHERE rp.drive_id = ? ${searchCondition}
     ORDER BY FIELD(p.difficulty, 'easy', 'medium', 'hard'), p.prog_id ASC

@@ -68,6 +68,14 @@ export const getProgram = catchAsync(async (req, res, next) => {
     is_solved = solved.length > 0;
   }
 
+  // Frequency: how many drives include this program
+  const freqRows = await query(
+    `SELECT COUNT(DISTINCT drive_id) AS frequency_count FROM recruitment_programs WHERE prog_id = ?`,
+    [progId]
+  );
+  const frequency_count = freqRows[0]?.frequency_count || 0;
+  const frequency_label = frequency_count >= 5 ? 'High' : frequency_count >= 2 ? 'Medium' : 'Low';
+
   res.status(200).json({
     status: 'success',
     data: {
@@ -75,6 +83,8 @@ export const getProgram = catchAsync(async (req, res, next) => {
       public_test_cases: publicTestCases,
       lang_templates: langTemplates,
       is_solved,
+      frequency_count,
+      frequency_label,
     },
   });
 });

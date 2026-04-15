@@ -69,5 +69,24 @@ export const protect = catchAsync(async (req, res, next) => {
 
   next();
 });
+/**
+ * 🔐 Role-Based Access Control
+ */
+export const restrictTo = (...roles) => {
+  return (req, res, next) => {
+    // Check if user exists (should already be set by protect)
+    if (!req.user) {
+      return next(new AppError("User not authenticated.", 401));
+    }
 
+    // Check if user's role is allowed
+    if (!roles.includes(req.user.role)) {
+      return next(
+        new AppError("You do not have permission to perform this action.", 403)
+      );
+    }
+
+    next();
+  };
+};
 export default protect;

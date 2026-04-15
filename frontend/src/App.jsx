@@ -20,6 +20,9 @@ import AdminProgramsPage from "./pages/admin/AdminProgramsPage.jsx";
 import SolvedProblemsPage from "./pages/SolvedProblemsPage";
 import Selections from "./pages/Selections.jsx";
 import AdminSettingsPage from "./pages/admin/AdminSettingsPage.jsx";
+import AdminMockTestsPage from "./pages/admin/AdminMockTestsPage.jsx";
+import MockTestsPage from "./pages/MockTestsPage.jsx";
+import TakeMockTestPage from "./pages/TakeMockTestPage.jsx";
 import { Toaster } from "react-hot-toast";
 
 export default function App() {
@@ -46,6 +49,7 @@ export default function App() {
             <Route path="/admin/upload-feedback" element={<AdminUploadFeedbackPage />} />
             <Route path="/admin/students" element={<AdminStudentsPage />} />
             <Route path="/admin/programs" element={<AdminProgramsPage />} />
+            <Route path="/admin/mock-tests" element={<AdminMockTestsPage />} />
             <Route path="/admin/settings" element={<AdminSettingsPage />} />
             <Route path="/programs/:progId" element={<ProgramPage />} />
 
@@ -55,6 +59,8 @@ export default function App() {
             <Route path="/progress" element={<ProgressExplorer />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/solved" element={<SolvedProblemsPage />} />
+            <Route path="/mock-tests" element={<MockTestsPage />} />
+            <Route path="/mock-tests/:testId/take" element={<TakeMockTestPage />} />
 
           </Route>
         </Route>

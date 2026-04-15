@@ -1,4 +1,6 @@
-export default function ProgramHeader({ program, isSolved }) {
+import FrequencyBadge from "../common/FrequencyBadge.jsx";
+
+export default function ProgramHeader({ program, isSolved, frequencyLabel, frequencyCount }) {
   const diffBadge = {
     easy:   <span className="badge-easy">Easy +10pts</span>,
     medium: <span className="badge-medium">Medium +20pts</span>,
@@ -18,6 +20,13 @@ export default function ProgramHeader({ program, isSolved }) {
         </div>
         <div className="flex flex-wrap items-center gap-3">
           {diffBadge[program.difficulty]}
+          {frequencyLabel && (
+            <FrequencyBadge
+              label={frequencyLabel}
+              count={frequencyCount}
+              size="md"
+            />
+          )}
           <span className="flex items-center gap-1.5 text-dark-400 text-xs">
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
@@ -37,4 +46,4 @@ export default function ProgramHeader({ program, isSolved }) {
       </div>
     </div>
   );
-}
+}
